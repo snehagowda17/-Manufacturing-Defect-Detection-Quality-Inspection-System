@@ -1,12 +1,26 @@
+
+from app.services.patchcore_service import run_patchcore
+
+
 def run_inspection(image_path: str, category: str) -> dict:
-    """Placeholder only. Connect trained PatchCore/U-Net inference here later."""
+    """
+    Run PatchCore anomaly detection.
+    U-Net segmentation will remain a separate integration.
+    """
+
+    result = run_patchcore(image_path, category)
+
     return {
-        "status": "pending_ai_integration",
+        "status": "completed",
         "category": category,
-        "decision": "pending",
-        "message": "Image received. AI model inference has not been connected yet.",
-        "model": None,
-        "anomaly_score": None,
-        "heatmap_path": None,
+        "decision": "threshold_not_configured",
+        "message": (
+            "PatchCore inference completed. "
+            "Anomaly score generated; decision threshold "
+            "must be configured before classifying as normal or defective."
+        ),
+        "model": result["model"],
+        "anomaly_score": result["anomaly_score"],
+        "heatmap_path": result["heatmap_path"],
         "segmentation_path": None,
     }
